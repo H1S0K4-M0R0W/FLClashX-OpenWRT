@@ -27,10 +27,10 @@ python3 scripts/install-command.py OWNER/REPO "$(git rev-parse HEAD)" --bundle .
 ## Быстрая установка
 
 ```sh
-wget -O - https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/packages/install.sh | sh
+wget -O - https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/main/install.sh | sh
 ```
 ## Проверка без установки
 
 ```sh
-wget -O - https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/packages/install.sh | sh -s -- --dry-run
+wget -O - https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/main/install.sh | sh -s -- --dry-run
 ```
