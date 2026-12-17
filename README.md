@@ -8,6 +8,7 @@
 | 24.10.5 | armsr/armv8 | aarch64_generic | Packages.gz + Packages.sig |
 | 25.12.0 | x86/64 | x86_64 | packages.adb |
 | 25.12.0 | armsr/armv8 | aarch64_generic | packages.adb |
+| 25.12.5 | mediatek/filogic | aarch64_cortex-a53 | packages.adb |
 
 ## Установка
 

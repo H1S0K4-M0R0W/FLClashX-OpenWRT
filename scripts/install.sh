@@ -8,7 +8,7 @@ case "$#:${1:-}" in 0:) dry=0;; 1:--dry-run) dry=1;; *) fail "usage: install.sh 
 . /etc/openwrt_release
 case "$DISTRIB_RELEASE:$DISTRIB_TARGET" in
  24.10.5:x86/64|24.10.5:armsr/armv8) pm=opkg;;
- 25.12.0:x86/64|25.12.0:armsr/armv8) pm=apk;;
+ 25.12.0:x86/64|25.12.0:armsr/armv8|25.12.5:mediatek/filogic) pm=apk;;
  *) fail "untested release/target: $DISTRIB_RELEASE $DISTRIB_TARGET";;
 esac
 command -v "$pm" >/dev/null || fail "$pm missing"
@@ -32,7 +32,7 @@ plan() {
  fi
 }
 case "$DISTRIB_TARGET:$DISTRIB_ARCH" in
- x86/64:x86_64|armsr/armv8:aarch64_generic) ;;
+ x86/64:x86_64|armsr/armv8:aarch64_generic|mediatek/filogic:aarch64_cortex-a53) ;;
  *) fail "architecture mismatch";;
 esac
 lock=/var/run/flclashx-install.lock

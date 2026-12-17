@@ -2,7 +2,7 @@
 # No installation side effects until the complete function has been parsed.
 set -eu
 main() {
-FCX_FEED=https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/78ade2498e2f45d9d3cb9fbb8cb4396fa464a0cd
+FCX_FEED=https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/5228d5d3dfa287dd7f0f2fca5976fc4a11dd7bc9
 fail() { echo "FLClashX: $*" >&2; exit 1; }
 case "$#:${1:-}" in 0:) dry=0;; 1:--dry-run) dry=1;; *) fail "usage: install.sh [--dry-run]";; esac
 [ "$(id -u)" = 0 ] || fail "root required"
@@ -10,7 +10,7 @@ case "$#:${1:-}" in 0:) dry=0;; 1:--dry-run) dry=1;; *) fail "usage: install.sh 
 . /etc/openwrt_release
 case "$DISTRIB_RELEASE:$DISTRIB_TARGET" in
  24.10.5:x86/64|24.10.5:armsr/armv8) pm=opkg;;
- 25.12.0:x86/64|25.12.0:armsr/armv8) pm=apk;;
+ 25.12.0:x86/64|25.12.0:armsr/armv8|25.12.5:mediatek/filogic) pm=apk;;
  *) fail "untested release/target: $DISTRIB_RELEASE $DISTRIB_TARGET";;
 esac
 command -v "$pm" >/dev/null || fail "$pm missing"
@@ -34,7 +34,7 @@ plan() {
  fi
 }
 case "$DISTRIB_TARGET:$DISTRIB_ARCH" in
- x86/64:x86_64|armsr/armv8:aarch64_generic) ;;
+ x86/64:x86_64|armsr/armv8:aarch64_generic|mediatek/filogic:aarch64_cortex-a53) ;;
  *) fail "architecture mismatch";;
 esac
 lock=/var/run/flclashx-install.lock
