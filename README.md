@@ -23,3 +23,14 @@ python3 scripts/install-command.py OWNER/REPO "$(git rev-parse HEAD)" --bundle .
 Панель доступна на 127.0.0.1:8080 через SSH-туннель. Одноразовый токен находится в /etc/flclashx/setup-token. Перехват по умолчанию выключен. Не используйте команду для замены существующего источника или миграции рабочей установки. При ошибке после установки проверьте состояние сервиса и logread.
 
 Добавленный ключ доверен пакетным менеджером глобально. Проверяйте источник команды. Источник закреплён на одном коммите. Обновление требует явной смены URL. Для отключения удалите только созданный файл /etc/opkg/flclashx.conf или /etc/apk/repositories.d/flclashx.list и соответствующий ключ из каталога keys пакетного менеджера, если он больше нигде не используется.
+
+## Быстрая установка
+
+```sh
+wget -O - https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/packages/install.sh | sh
+```
+## Проверка без установки
+
+```sh
+wget -O - https://raw.githubusercontent.com/H1S0K4-M0R0W/FLClashX-OpenWRT/packages/install.sh | sh -s -- --dry-run
+```
