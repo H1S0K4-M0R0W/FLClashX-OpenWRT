@@ -1,0 +1,36 @@
+Package: flclashx
+Version: 0.2.0-r1
+Depends: flclashx-mihomo, ca-bundle, ip-full, firewall4, kmod-nft-tproxy, uci, ubus
+Section: net
+License: GPL-3.0-only
+Architecture: x86_64
+Installed-Size: 8558835
+Filename: flclashx_0.2.0-r1_x86_64.ipk
+Size: 3501644
+SHA256sum: a1af08a01410bb01f9f985e16ec7a05d86dd4811eb520926c4549908eb5d4889
+Description: FLClashX OpenWrt gateway (experimental)
+
+Package: flclashx-mihomo
+Version: 1.19.35-r1
+Conflicts: mihomo
+Section: net
+License: GPL-3.0-only
+Architecture: x86_64
+Installed-Size: 61997182
+Filename: flclashx-mihomo_1.19.35-r1_x86_64.ipk
+Size: 22724899
+SHA256sum: e03292ef7ecaeb29614771d1a284d873d36ec63aeb9b4dc859203887dbfb33c6
+Description: Pinned Mihomo core for FCX
+
+Package: luci-app-flclashx
+Version: 0.2.0-r1
+Depends: flclashx, luci-base, rpcd-mod-file
+Section: luci
+License: GPL-3.0-only
+Architecture: all
+Installed-Size: 1891
+Filename: luci-app-flclashx_0.2.0-r1_all.ipk
+Size: 1847
+SHA256sum: 1b2daf7ef54107fa4a19d6a973ddfd942808fdb516308dee1cd30e826688ebb8
+Description: FLClashX control
+
